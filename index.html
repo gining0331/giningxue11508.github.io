@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>青森岩手小旅行｜手機版旅遊手冊</title>
+  <meta name="description" content="8/23 到 8/27 青森、岩手小旅行手機版行程手冊，含景點導航、餐廳與住宿連結。">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18261c;
+      --muted: #63705d;
+      --leaf: #15572e;
+      --leaf-2: #2f7a4b;
+      --cream: #fbf6e8;
+      --paper: #fffaf0;
+      --line: #dccba9;
+      --gold: #b77526;
+      --sky: #dceff3;
+      --shadow: 0 16px 34px rgba(21, 53, 34, .14);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background: linear-gradient(180deg, #f4fbf7 0%, var(--cream) 34%, #eef6f1 100%);
+      color: var(--ink);
+      letter-spacing: 0;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .hero {
+      min-height: 88svh;
+      display: grid;
+      align-items: end;
+      background:
+        linear-gradient(180deg, rgba(10, 35, 20, .12), rgba(10, 35, 20, .82)),
+        url("assets/%E6%89%8B%E5%86%8A%E5%B0%81%E9%9D%A2.jpg");
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      padding: 22px 18px 34px;
+    }
+    .hero-inner { width: min(980px, 100%); margin: 0 auto; }
+    .hero p { margin: 0 0 14px; max-width: 46rem; line-height: 1.75; color: rgba(255,255,255,.9); }
+    h1 { margin: 0 0 14px; font-size: clamp(2.25rem, 10vw, 5.25rem); line-height: 1.02; }
+    h2 { margin: 0; font-size: clamp(1.55rem, 6vw, 2.35rem); line-height: 1.18; }
+    h3 { margin: 0 0 8px; font-size: 1.12rem; }
+    .hero-actions, .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .primary, .btn, .map-link {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 800;
+      border: 1px solid rgba(255,255,255,.28);
+      background: var(--leaf);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(8, 55, 28, .18);
+    }
+    .secondary { background: rgba(255,255,255,.14); backdrop-filter: blur(8px); }
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 12px;
+      background: rgba(255, 250, 240, .92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(120, 96, 55, .18);
+    }
+    .sticky-nav a {
+      min-width: 92px;
+      display: grid;
+      gap: 2px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--leaf);
+      box-shadow: 0 4px 12px rgba(32, 63, 40, .08);
+    }
+    .sticky-nav span { font-size: .78rem; color: var(--muted); }
+    main { width: min(1120px, 100%); margin: 0 auto; padding: 20px 14px 64px; }
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 10px 0 26px;
+    }
+    .quick-card {
+      min-height: 76px;
+      display: grid;
+      align-content: center;
+      gap: 4px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .quick-card span, .eyebrow, .date-chip {
+      color: var(--gold);
+      font-size: .82rem;
+      font-weight: 900;
+      margin: 0;
+    }
+    .day-section {
+      scroll-margin-top: 86px;
+      margin: 0 0 28px;
+      padding: 18px 0 8px;
+      border-top: 1px solid var(--line);
+    }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 0 0 14px;
+    }
+    .section-head p { margin: 8px 0 0; color: var(--muted); line-height: 1.6; }
+    .date-chip {
+      display: inline-flex;
+      background: #e9f3e5;
+      color: var(--leaf);
+      border: 1px solid #c8dcc2;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .day-image {
+      margin: 0 0 12px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .day-image img { width: 100%; aspect-ratio: 1492 / 1054; object-fit: cover; }
+    .day-image figcaption { padding: 8px 12px; color: var(--muted); font-size: .9rem; }
+    .day-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 12px; }
+    .panel, .place-card {
+      background: rgba(255,255,255,.88);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+    .panel { padding: 14px; }
+    .panel p { margin: 8px 0 0; line-height: 1.7; }
+    .timeline { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 10px;
+      border-radius: 8px;
+      background: #fbf6e8;
+      border: 1px solid rgba(220, 203, 169, .72);
+    }
+    .timeline-item time { font-weight: 900; color: var(--leaf); }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .place-card { display: grid; gap: 12px; padding: 14px; }
+    .place-card p { margin: 0; color: var(--muted); line-height: 1.65; }
+    .btn { background: #fff; color: var(--leaf); border-color: #bdd2b6; box-shadow: none; }
+    .btn:first-child { background: var(--leaf); color: #fff; }
+    .note {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--sky);
+      color: #234047;
+      line-height: 1.7;
+    }
+    @media (max-width: 760px) {
+      .hero { min-height: 82svh; padding: 18px 16px 28px; }
+      .hero p { font-size: .98rem; }
+      .section-head { align-items: start; flex-direction: column; }
+      .map-link { width: 100%; }
+      .quick-links, .day-grid, .cards { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 88px 1fr; }
+      .day-image img { aspect-ratio: 1 / .78; }
+      .actions .btn { flex: 1 1 118px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>青森岩手小旅行</h1>
+      <p>8/23 到 8/27 的手機版旅遊手冊。行程、景點、餐廳與住宿都整理成可點擊卡片，家人可以直接開導航、看介紹或查看餐廳資訊。</p>
+      <div class="hero-actions">
+        <a class="primary" href="#day1">開始看行程</a>
+        <a class="primary secondary" href="https://www.google.com/maps/d/u/0/edit?mid=1Zv3HhPfHF_HZOX21LE6ddUCy4AwNBWw&usp=sharing" target="_blank" rel="noopener">開 Google Maps</a>
+      </div>
+    </div>
+  </header>
+  <nav class="sticky-nav" aria-label="每日行程"><a href="#day1"><strong>8/23</strong><span>Day 1</span></a><a href="#day2"><strong>8/24</strong><span>Day 2</span></a><a href="#day3"><strong>8/25</strong><span>Day 3</span></a><a href="#day4"><strong>8/26</strong><span>Day 4</span></a><a href="#day5"><strong>8/27</strong><span>Day 5</span></a></nav>
+  <main>
+    <section aria-labelledby="quick-title">
+      <div class="section-head">
+        <div>
+          <p class="date-chip">快速連結</p>
+          <h2 id="quick-title">常用導航與資訊</h2>
+        </div>
+      </div>
+      <div class="quick-links"><a class="quick-card" href="https://www.google.com/maps/search/?api=1&amp;query=APA+Hotel+Aomori+Kenchodori" target="_blank" rel="noopener">
+      <span>住宿</span>
+      <b>青森縣廳通 APA</b>
+    </a><a class="quick-card" href="https://lodgecowbell.com/" target="_blank" rel="noopener">
+      <span>住宿</span>
+      <b>天空の宿</b>
+    </a><a class="quick-card" href="https://www.route-inn.co.jp/hotel_list/iwate/index_hotel_id_614/" target="_blank" rel="noopener">
+      <span>住宿</span>
+      <b>宮古 Route Inn</b>
+    </a><a class="quick-card" href="https://hoshinoresorts.com/zh_tw/hotels/aomoriya/" target="_blank" rel="noopener">
+      <span>住宿</span>
+      <b>青森屋</b>
+    </a><a class="quick-card" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%9D%92%E6%A3%AE+%E5%A4%A7%E7%A6%8F%E4%B8%B8" target="_blank" rel="noopener">
+      <span>美食</span>
+      <b>大福丸</b>
+    </a><a class="quick-card" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%9D%92%E6%A3%AE%E9%AD%9A%E8%8F%9C%E4%B8%AD%E5%BF%83+%E5%8F%A4%E5%B7%9D%E5%B8%82%E5%A0%B4" target="_blank" rel="noopener">
+      <span>美食</span>
+      <b>古川市場</b>
+    </a><a class="quick-card" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E5%B0%8F%E9%BE%8D+%E4%B9%85%E6%85%88" target="_blank" rel="noopener">
+      <span>美食</span>
+      <b>小龍炸豬排</b>
+    </a><a class="quick-card" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A8%E3%82%93%E3%81%93%E3%81%A4%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E3%81%AE%E7%A9%82%E6%9C%88" target="_blank" rel="noopener">
+      <span>美食</span>
+      <b>穗月拉麵</b>
+    </a></div>
+    </section>
+    <section class="day-section" id="day1">
+      <div class="section-head">
+        <div>
+          <p class="date-chip">8/23</p>
+          <h2>Day 1｜初抵青森</h2>
+          <p>海風與藝術的市區巡禮</p>
+        </div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Day+1%EF%BD%9C%E5%88%9D%E6%8A%B5%E9%9D%92%E6%A3%AE+%E6%B5%B7%E9%A2%A8%E8%88%87%E8%97%9D%E8%A1%93%E7%9A%84%E5%B8%82%E5%8D%80%E5%B7%A1%E7%A6%AE" target="_blank" rel="noopener">開地圖</a>
+      </div>
+      <figure class="day-image">
+        <img src="assets/D1.png" alt="Day 1｜初抵青森 旅遊手冊圖" loading="lazy">
+        <figcaption>點開圖片可放大檢視原手冊地圖。</figcaption>
+      </figure>
+      <div class="day-grid">
+        <div class="panel">
+          <h3>行程</h3>
+          <ol class="timeline"><li class="timeline-item flight">
+              <time>09:55</time>
+              <span>桃園機場長榮 BR122 直飛青森</span>
+            </li>
+<li class="timeline-item move">
+              <time>14:20</time>
+              <span>抵達青森機場</span>
+            </li>
+<li class="timeline-item spot">
+              <time>15:50 - 17:00</time>
+              <span>青森縣立美術館</span>
+            </li>
+<li class="timeline-item spot">
+              <time>17:30 - 18:40</time>
+              <span>青森站海濱散步 ＆ A-FACTORY 蘋果工廠</span>
+            </li>
+<li class="timeline-item food">
+              <time>19:00</time>
+              <span>大福丸晚餐：在地海鮮料理</span>
+            </li></ol>
+        </div>
+        <div class="panel info-panel">
+          <h3>住宿與餐食</h3>
+          <p><b>住宿：</b>青森縣廳通 APA</p>
+          <p><b>餐食：</b>早餐／公費代買　午餐／機上　晚餐／大福丸</p>
+        </div>
+      </div>
+      <div class="cards"><article class="place-card">
+      <div>
+        <p class="eyebrow">景點</p>
+        <h3>青森縣立美術館</h3>
+        <p>純白幾何建築與奈良美智「青森犬」，靈感來自三內丸山遺跡。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%9D%92%E6%A3%AE%E7%B8%A3%E7%AB%8B%E7%BE%8E%E8%A1%93%E9%A4%A8" target="_blank" rel="noopener">導航</a><a class="btn" href="https://lovetogo.tw/202001-tohoku/aomori-museum/index.php" target="_blank" rel="noopener">介紹</a></div>
+    </article>
+<article class="place-card">
+      <div>
+        <p class="eyebrow">景點／伴手禮</p>
+        <h3>A-FACTORY 蘋果工廠</h3>
+        <p>青森蘋果伴手禮、蘋果冰淇淋與海濱步道，可遠眺青森灣大橋。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=A-FACTORY+Aomori" target="_blank" rel="noopener">導航</a><a class="btn" href="https://nicklee.tw/3375/a-factory/" target="_blank" rel="noopener">介紹 1</a><a class="btn" href="https://journey.tw/a-factory/" target="_blank" rel="noopener">介紹 2</a></div>
+    </article>
+<article class="place-card">
+      <div>
+        <p class="eyebrow">晚餐</p>
+        <h3>大福丸</h3>
+        <p>青森在地海鮮料理，適合抵達第一晚聚餐。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%9D%92%E6%A3%AE+%E5%A4%A7%E7%A6%8F%E4%B8%B8" target="_blank" rel="noopener">導航</a><a class="btn" href="https://sixteen-chateau.blogspot.com/2025/02/daifukumaru.html" target="_blank" rel="noopener">食記</a></div>
+    </article>
+<article class="place-card">
+      <div>
+        <p class="eyebrow">住宿</p>
+        <h3>青森縣廳通 APA</h3>
+        <p>Day 1 市區住宿點，隔天前往古川市場方便。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=APA+Hotel+Aomori+Kenchodori" target="_blank" rel="noopener">導航</a><a class="btn" href="https://aomori-tourism.com/tw/spot/detail_8051.html" target="_blank" rel="noopener">資訊</a></div>
+    </article></div>
+    </section><section class="day-section" id="day2">
+      <div class="section-head">
+        <div>
+          <p class="date-chip">8/24</p>
+          <h2>Day 2｜古川市場與奧入瀨溪流</h2>
+          <p>自選海鮮丼、溪流散策與森林野餐</p>
+        </div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Day+2%EF%BD%9C%E5%8F%A4%E5%B7%9D%E5%B8%82%E5%A0%B4%E8%88%87%E5%A5%A7%E5%85%A5%E7%80%A8%E6%BA%AA%E6%B5%81+%E8%87%AA%E9%81%B8%E6%B5%B7%E9%AE%AE%E4%B8%BC%E3%80%81%E6%BA%AA%E6%B5%81%E6%95%A3%E7%AD%96%E8%88%87%E6%A3%AE%E6%9E%97%E9%87%8E%E9%A4%90" target="_blank" rel="noopener">開地圖</a>
+      </div>
+      <figure class="day-image">
+        <img src="assets/D2.png" alt="Day 2｜古川市場與奧入瀨溪流 旅遊手冊圖" loading="lazy">
+        <figcaption>點開圖片可放大檢視原手冊地圖。</figcaption>
+      </figure>
+      <div class="day-grid">
+        <div class="panel">
+          <h3>行程</h3>
+          <ol class="timeline"><li class="timeline-item food">
+              <time>07:00 - 08:30</time>
+              <span>古川市場體驗自選海鮮丼</span>
+            </li>
+<li class="timeline-item move">
+              <time>09:00</time>
+              <span>開車出發前往奧入瀨溪流</span>
+            </li>
+<li class="timeline-item spot">
+              <time>10:10 - 10:40</time>
+              <span>奧入瀨溪流館</span>
+            </li>
+<li class="timeline-item spot">
+              <time>10:40 - 15:40</time>
+              <span>奧入瀨溪流森林野餐散策</span>
+            </li>
+<li class="timeline-item move">
+              <time>15:45</time>
+              <span>子之口搭車回館</span>
+            </li>
+<li class="timeline-item move">
+              <time>16:15 - 17:45</time>
+              <span>前往天空の宿</span>
+            </li>
+<li class="timeline-item food">
+              <time>18:00</time>
+              <span>天空の宿會席料理</span>
+            </li></ol>
+        </div>
+        <div class="panel info-panel">
+          <h3>住宿與餐食</h3>
+          <p><b>住宿：</b>天空の宿 ロッジカウベル</p>
+          <p><b>餐食：</b>早餐／古川市場　午餐／便利商店　晚餐／天空の宿</p>
+        </div>
+      </div>
+      <div class="cards"><article class="place-card">
+      <div>
+        <p class="eyebrow">早餐</p>
+        <h3>古川市場／青森魚菜中心</h3>
+        <p>購買餐券後自由挑選生魚片、干貝、甜蝦等，組合專屬のっけ丼。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%9D%92%E6%A3%AE%E9%AD%9A%E8%8F%9C%E4%B8%AD%E5%BF%83+%E5%8F%A4%E5%B7%9D%E5%B8%82%E5%A0%B4" target="_blank" rel="noopener">導航</a><a class="btn" href="https://mimigo.tw/nokkedon/" target="_blank" rel="noopener">介紹</a></div>
+    </article>
+<article class="place-card">
+      <div>
+        <p class="eyebrow">景點</p>
+        <h3>奧入瀨溪流館</h3>
+        <p>進入奧入瀨溪流前的資訊站，適合確認步道與交通。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A5%A7%E5%85%A5%E7%80%A8%E6%BA%AA%E6%B5%81%E9%A4%A8" target="_blank" rel="noopener">導航</a><a class="btn" href="https://itraveling.tw/oirase-gorge/" target="_blank" rel="noopener">介紹</a></div>
+    </article>
+<article class="place-card">
+      <div>
+        <p class="eyebrow">散策</p>
+        <h3>奧入瀨溪流</h3>
+        <p>十和田湖唯一出口，長約 14 公里，苔蘚與瀑布景觀非常經典。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A5%A7%E5%85%A5%E7%80%A8%E6%BA%AA%E6%B5%81" target="_blank" rel="noopener">導航</a><a class="btn" href="https://journey.tw/oirase-mountain/" target="_blank" rel="noopener">介紹</a></div>
+    </article>
+<article class="place-card">
+      <div>
+        <p class="eyebrow">住宿／晚餐</p>
+        <h3>天空の宿 ロッジカウベル</h3>
+        <p>Day 2 住宿與會席料理。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E7%A9%BA%E3%81%AE%E5%AE%BF+%E3%83%AD%E3%83%83%E3%82%B8%E3%82%AB%E3%82%A6%E3%83%99%E3%83%AB" target="_blank" rel="noopener">導航</a><a class="btn" href="https://lodgecowbell.com/" target="_blank" rel="noopener">官網</a></div>
+    </article></div>
+    </section><section class="day-section" id="day3">
+      <div class="section-head">
+        <div>
+          <p class="date-chip">8/25</p>
+          <h2>Day 3｜岩手海岸線・海女故鄉</h2>
+          <p>北三陸、久慈、小袖海岸與震災遺構</p>
+        </div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Day+3%EF%BD%9C%E5%B2%A9%E6%89%8B%E6%B5%B7%E5%B2%B8%E7%B7%9A%E3%83%BB%E6%B5%B7%E5%A5%B3%E6%95%85%E9%84%89+%E5%8C%97%E4%B8%89%E9%99%B8%E3%80%81%E4%B9%85%E6%85%88%E3%80%81%E5%B0%8F%E8%A2%96%E6%B5%B7%E5%B2%B8%E8%88%87%E9%9C%87%E7%81%BD%E9%81%BA%E6%A7%8B" target="_blank" rel="noopener">開地圖</a>
+      </div>
+      <figure class="day-image">
+        <img src="assets/D3.png" alt="Day 3｜岩手海岸線・海女故鄉 旅遊手冊圖" loading="lazy">
+        <figcaption>點開圖片可放大檢視原手冊地圖。</figcaption>
+      </figure>
+      <div class="day-grid">
+        <div class="panel">
+          <h3>行程</h3>
+          <ol class="timeline"><li class="timeline-item food">
+              <time>08:00 - 09:00</time>
+              <span>旅館內享用早餐</span>
+            </li>
+<li class="timeline-item move">
+              <time>09:00</time>
+              <span>南下前往岩手縣沿海</span>
+            </li>
+<li class="timeline-item spot">
+              <time>11:15 - 11:45</time>
+              <span>道の駅 いわて北三陸</span>
+            </li>
+<li class="timeline-item food">
+              <time>12:00 - 13:20</time>
+              <span>午餐：小龍豬排</span>
+            </li>
+<li class="timeline-item spot">
+              <time>13:25 - 13:45</time>
+              <span>久慈山背土風館</span>
+            </li>
+<li class="timeline-item spot">
+              <time>14:05 - 15:25</time>
+              <span>小袖海岸</span>
+            </li>
+<li class="timeline-item spot">
+              <time>16:35 - 16:45</time>
+              <span>岩泉小本站及防災中心</span>
+            </li>
+<li class="timeline-item spot">
+              <time>17:05 - 17:15</time>
+              <span>觀光旅館遺跡</span>
+            </li>
+<li class="timeline-item food">
+              <time>18:05 - 19:00</time>
+              <span>晚餐：穗月拉麵</span>
+            </li>
+<li class="timeline-item shop">
+              <time>19:00</time>
+              <span>自由購物：無印良品、大型超市、藥妝店</span>
+            </li></ol>
+        </div>
+        <div class="panel info-panel">
+          <h3>住宿與餐食</h3>
+          <p><b>住宿：</b>宮古 Route Inn</p>
+          <p><b>餐食：</b>早餐／民宿　午餐／小龍炸豬排　晚餐／穗月拉麵</p>
+        </div>
+      </div>
+      <div class="cards"><article class="place-card">
+      <div>
+        <p class="eyebrow">景點／物產</p>
+        <h3>道の駅 いわて北三陸</h3>
+        <p>東北首座寶可夢公園，可買三陸沿海產品與特色伴手禮。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85+%E3%81%84%E3%82%8F%E3%81%A6%E5%8C%97%E4%B8%89%E9%99%B8" target="_blank" rel="noopener">導航</a><a class="btn" href="https://banbi.tw/pokemon-geodude-park/" target="_blank" rel="noopener">介紹</a></div>
+    </article>
+<article class="place-card">
+      <div>
+        <p class="eyebrow">午餐</p>
+        <h3>小龍炸豬排</h3>
+        <p>岩手久慈午餐點。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/place/%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E5%B0%8F%E9%BE%8D/@40.1885545,141.7683147,17z/data=!4m7!3m6!1s0x5f8494f37a76a01d:0x5e28fe4ae7f4397b!8m2!3d40.1885545!4d141.7683147!10e9!16s%2Fg%2F1w6r827l?entry=ttu" target="_blank" rel="noopener">導航</a></div>
+    </article>
+<article class="place-card">
+      <div>
+        <p class="eyebrow">景點</p>
+        <h3>久慈山背土風館</h3>
+        <p>可看久慈秋季祭典山車，也有寶可夢人孔蓋。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B9%85%E6%85%88%E5%B1%B1%E8%83%8C%E5%9C%9F%E9%A2%A8%E9%A4%A8" target="_blank" rel="noopener">導航</a><a class="btn" href="https://www.lovejapantrip.tw/jptrip/detail.aspx?area=2&amp;city=10&amp;info=164" target="_blank" rel="noopener">介紹</a></div>
+    </article>
+<article class="place-card">
+      <div>
+        <p class="eyebrow">景點</p>
+        <h3>小袖海岸</h3>
+        <p>以特殊斷崖、奇石海景與海女文化聞名。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%8F%E8%A2%96%E6%B5%B7%E5%B2%B8" target="_blank" rel="noopener">導航</a></div>
+    </article>
+<article class="place-card">
+      <div>
+        <p class="eyebrow">景點</p>
+        <h3>岩泉小本站及防災中心</h3>
+        <p>沿三陸海岸線停靠的防災教育點。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B2%A9%E6%B3%89%E5%B0%8F%E6%9C%AC%E7%AB%99+%E9%98%B2%E7%81%BD%E4%B8%AD%E5%BF%83" target="_blank" rel="noopener">導航</a></div>
+    </article>
+<article class="place-card">
+      <div>
+        <p class="eyebrow">晚餐</p>
+        <h3>穗月拉麵</h3>
+        <p>Day 3 晚餐拉麵。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/place/%E3%81%A8%E3%82%93%E3%81%93%E3%81%A4%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E3%81%AE%E7%A9%82%E6%9C%88/@39.6269074,141.9639267,17z/data=!4m7!3m6!1s0x5f85cd60aa82aa3b:0xa95c51468424504d!8m2!3d39.6269074!4d141.9639267!10e9!16s%2Fg%2F11h9p7c0mn?entry=ttu" target="_blank" rel="noopener">導航</a></div>
+    </article>
+<article class="place-card">
+      <div>
+        <p class="eyebrow">住宿</p>
+        <h3>宮古 Route Inn</h3>
+        <p>Day 3 三陸海岸住宿點。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Route+Inn+Miyako" target="_blank" rel="noopener">導航</a><a class="btn" href="https://www.route-inn.co.jp/hotel_list/iwate/index_hotel_id_614/" target="_blank" rel="noopener">官網</a></div>
+    </article></div>
+    </section><section class="day-section" id="day4">
+      <div class="section-head">
+        <div>
+          <p class="date-chip">8/26</p>
+          <h2>Day 4｜淨土之濱・星野青森屋</h2>
+          <p>海岸絕景、蕪島神社與青森文化溫泉旅宿</p>
+        </div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Day+4%EF%BD%9C%E6%B7%A8%E5%9C%9F%E4%B9%8B%E6%BF%B1%E3%83%BB%E6%98%9F%E9%87%8E%E9%9D%92%E6%A3%AE%E5%B1%8B+%E6%B5%B7%E5%B2%B8%E7%B5%95%E6%99%AF%E3%80%81%E8%95%AA%E5%B3%B6%E7%A5%9E%E7%A4%BE%E8%88%87%E9%9D%92%E6%A3%AE%E6%96%87%E5%8C%96%E6%BA%AB%E6%B3%89%E6%97%85%E5%AE%BF" target="_blank" rel="noopener">開地圖</a>
+      </div>
+      <figure class="day-image">
+        <img src="assets/D4.png" alt="Day 4｜淨土之濱・星野青森屋 旅遊手冊圖" loading="lazy">
+        <figcaption>點開圖片可放大檢視原手冊地圖。</figcaption>
+      </figure>
+      <div class="day-grid">
+        <div class="panel">
+          <h3>行程</h3>
+          <ol class="timeline"><li class="timeline-item food">
+              <time>07:20 - 08:00</time>
+              <span>旅館內享用早餐</span>
+            </li>
+<li class="timeline-item spot">
+              <time>08:15 - 10:30</time>
+              <span>淨土之濱</span>
+            </li>
+<li class="timeline-item food">
+              <time>10:30 - 11:20</time>
+              <span>午餐：濱處 黑尾鷗亭</span>
+            </li>
+<li class="timeline-item move">
+              <time>11:20 - 13:20</time>
+              <span>沿海岸線北上前往種差海岸</span>
+            </li>
+<li class="timeline-item spot">
+              <time>13:45 - 14:20</time>
+              <span>種差海岸／葦毛崎展望台</span>
+            </li>
+<li class="timeline-item spot">
+              <time>14:25 - 14:40</time>
+              <span>蕪島神社</span>
+            </li>
+<li class="timeline-item move">
+              <time>14:40 - 15:30</time>
+              <span>前往青森屋</span>
+            </li>
+<li class="timeline-item food">
+              <time>19:00</time>
+              <span>飯店晚餐</span>
+            </li>
+<li class="timeline-item show">
+              <time>21:00</time>
+              <span>陸奧祭屋表演</span>
+            </li></ol>
+        </div>
+        <div class="panel info-panel">
+          <h3>住宿與餐食</h3>
+          <p><b>住宿：</b>星野集團 青森屋</p>
+          <p><b>餐食：</b>早餐／旅館　午餐／濱處 黑尾鷗亭　晚餐／青森屋</p>
+        </div>
+      </div>
+      <div class="cards"><article class="place-card">
+      <div>
+        <p class="eyebrow">景點</p>
+        <h3>淨土之濱</h3>
+        <p>白色流紋岩與土耳其藍海水構成三陸復興國立公園代表景觀。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B7%A8%E5%9C%9F%E4%B9%8B%E6%BF%B1" target="_blank" rel="noopener">導航</a><a class="btn" href="https://journey.tw/go-miyako/" target="_blank" rel="noopener">介紹</a><a class="btn" href="https://www.jyodogahama.jp/restaurant/index.html" target="_blank" rel="noopener">餐廳</a></div>
+    </article>
+<article class="place-card">
+      <div>
+        <p class="eyebrow">午餐</p>
+        <h3>濱處 黑尾鷗亭</h3>
+        <p>淨土之濱午餐安排。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B7%A8%E5%9C%9F%E4%B9%8B%E6%BF%B1+%E6%BF%B1%E8%99%95+%E9%BB%91%E5%B0%BE%E9%B7%97%E4%BA%AD" target="_blank" rel="noopener">導航</a></div>
+    </article>
+<article class="place-card">
+      <div>
+        <p class="eyebrow">景點</p>
+        <h3>種差海岸／葦毛崎展望台</h3>
+        <p>天然草坪、奇岩怪石與海岸線景觀。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A8%AE%E5%B7%AE%E6%B5%B7%E5%B2%B8+%E8%91%A6%E6%AF%9B%E5%B4%8E%E5%B1%95%E6%9C%9B%E5%8F%B0" target="_blank" rel="noopener">導航</a><a class="btn" href="https://www.bring-you.info/zh-tw/tanesashi-coast" target="_blank" rel="noopener">介紹</a></div>
+    </article>
+<article class="place-card">
+      <div>
+        <p class="eyebrow">景點</p>
+        <h3>蕪島神社</h3>
+        <p>1269 年建立，黑尾鷗繁殖地，也被稱為很熱鬧的神社。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%95%AA%E5%B3%B6%E7%A5%9E%E7%A4%BE" target="_blank" rel="noopener">導航</a><a class="btn" href="https://journey.tw/kabushima/" target="_blank" rel="noopener">介紹</a></div>
+    </article>
+<article class="place-card">
+      <div>
+        <p class="eyebrow">住宿／晚餐</p>
+        <h3>星野集團 青森屋</h3>
+        <p>以青森文化為主題的溫泉渡假村，有 NORESORE 自助餐、陸奧祭屋、浮湯與青森屋公園。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%98%9F%E9%87%8E%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88+%E9%9D%92%E6%A3%AE%E5%B1%8B" target="_blank" rel="noopener">導航</a><a class="btn" href="https://hoshinoresorts.com/zh_tw/hotels/aomoriya/" target="_blank" rel="noopener">官網</a><a class="btn" href="https://may1215.tw/aomoriya-dinner/" target="_blank" rel="noopener">晚餐介紹</a></div>
+    </article></div>
+    </section><section class="day-section" id="day5">
+      <div class="section-head">
+        <div>
+          <p class="date-chip">8/27</p>
+          <h2>Day 5｜跟青森說 Bye Bye</h2>
+          <p>青森屋早餐、市區採買與返台</p>
+        </div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Day+5%EF%BD%9C%E8%B7%9F%E9%9D%92%E6%A3%AE%E8%AA%AA+Bye+Bye+%E9%9D%92%E6%A3%AE%E5%B1%8B%E6%97%A9%E9%A4%90%E3%80%81%E5%B8%82%E5%8D%80%E6%8E%A1%E8%B2%B7%E8%88%87%E8%BF%94%E5%8F%B0" target="_blank" rel="noopener">開地圖</a>
+      </div>
+      <figure class="day-image">
+        <img src="assets/D5.png" alt="Day 5｜跟青森說 Bye Bye 旅遊手冊圖" loading="lazy">
+        <figcaption>點開圖片可放大檢視原手冊地圖。</figcaption>
+      </figure>
+      <div class="day-grid">
+        <div class="panel">
+          <h3>行程</h3>
+          <ol class="timeline"><li class="timeline-item food">
+              <time>06:30 - 10:00</time>
+              <span>飯店內自由享用早餐</span>
+            </li>
+<li class="timeline-item move">
+              <time>11:00 - 12:30</time>
+              <span>退房，返回青森市區</span>
+            </li>
+<li class="timeline-item shop">
+              <time>12:30 - 13:10</time>
+              <span>Dream Town Ali 商場</span>
+            </li>
+<li class="timeline-item move">
+              <time>13:10 - 13:30</time>
+              <span>前往青森機場</span>
+            </li>
+<li class="timeline-item flight">
+              <time>15:30 - 18:40</time>
+              <span>長榮 BR121 返台</span>
+            </li>
+<li class="timeline-item train">
+              <time>21:27 - 23:39</time>
+              <span>台鐵普悠瑪 288 平安返家</span>
+            </li></ol>
+        </div>
+        <div class="panel info-panel">
+          <h3>住宿與餐食</h3>
+          <p><b>住宿：</b>返家</p>
+          <p><b>餐食：</b>早餐／旅館　午餐／方便逛街　晚餐／機上餐</p>
+        </div>
+      </div>
+      <div class="cards"><article class="place-card">
+      <div>
+        <p class="eyebrow">購物</p>
+        <h3>Dream Town Ali 商場</h3>
+        <p>返程前的市區採買點。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Dream+Town+Ali+Aomori" target="_blank" rel="noopener">導航</a></div>
+    </article>
+<article class="place-card">
+      <div>
+        <p class="eyebrow">交通</p>
+        <h3>青森機場</h3>
+        <p>搭乘長榮 BR121 返台。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%9D%92%E6%A3%AE%E6%A9%9F%E5%A0%B4" target="_blank" rel="noopener">導航</a></div>
+    </article>
+<article class="place-card">
+      <div>
+        <p class="eyebrow">飯店散步</p>
+        <h3>青森屋公園</h3>
+        <p>青森屋園區內有湖泊與南部曲屋古民家，適合早餐後散步。</p>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%9D%92%E6%A3%AE%E5%B1%8B%E5%85%AC%E5%9C%92" target="_blank" rel="noopener">導航</a><a class="btn" href="https://hoshinoresorts.com/zh_tw/hotels/aomoriya/" target="_blank" rel="noopener">官網</a></div>
+    </article></div>
+    </section>
+    <p class="note">提示：所有導航按鈕都會另開 Google Maps 或原始資訊頁。若手機瀏覽器詢問是否開啟地圖 App，選擇開啟即可直接導航。</p>
+  </main>
+  <script>
+    document.querySelectorAll(".day-image img").forEach((img) => {
+      img.addEventListener("click", () => {
+        window.open(img.currentSrc || img.src, "_blank", "noopener");
+      });
+    });
+  </script>
+</body>
+</html>
